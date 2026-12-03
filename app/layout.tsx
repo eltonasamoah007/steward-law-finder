@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Geist, Geist_Mono, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const inter = Inter({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-geist",
 });
 
-const sourceSerif = Source_Serif_4({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-source-serif",
+  variable: "--font-geist-mono",
+});
+
+const interTight = Inter_Tight({
+  subsets: ["latin"],
+  variable: "--font-inter-tight",
 });
 
 export const metadata: Metadata = {
@@ -27,7 +32,7 @@ export default function RootLayout({
     <html lang="en">
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${sourceSerif.variable} flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased`}
+        className={`${geist.variable} ${geistMono.variable} ${interTight.variable} flex min-h-screen flex-col bg-white font-sans text-ink antialiased`}
       >
         <Navbar />
         <div className="flex-1">{children}</div>

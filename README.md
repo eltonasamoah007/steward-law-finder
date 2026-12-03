@@ -2,7 +2,9 @@
 
 Homepage for Steward Law Finder, a Ghanaian legal research platform (cases and
 law reports, practice guides, legislation, templates and an AI assistant).
-Built from the approved Google Stitch design ("Jurisprudence Modern").
+Visual direction: bold and high-contrast. A full-width Ghana photo hero under a
+deep navy overlay, tight heavy sans headlines, navy sections alternating with
+white, and an original Adinkra-inspired lattice as the brand texture.
 
 ## Tech stack
 
@@ -10,8 +12,8 @@ Built from the approved Google Stitch design ("Jurisprudence Modern").
 - TypeScript
 - Tailwind CSS v4
 - lucide-react for icons
-- Fonts: Source Serif 4 (headlines, legal titles) and Inter (UI text), loaded
-  with `next/font`
+- Fonts, loaded with `next/font`: Inter Tight (headlines), Geist (body and UI)
+  and Geist Mono (citations)
 
 ## Getting started
 
@@ -39,23 +41,28 @@ app/
   layout.tsx          Root layout: fonts, Navbar, Footer
   page.tsx            Homepage: the sections in order
   not-found.tsx       Branded 404 page
-  globals.css         Tailwind import and design tokens (colors, shadows)
+  globals.css         Tailwind import, tokens, keyframes, `.reveal`
 components/
-  Navbar.tsx          Top navigation (client component: mobile menu)
-  BannerCarousel.tsx  Auto-rotating banner (client component)
-  SearchSection.tsx   Headline, search form, popular searches
-  RecentCases.tsx     Section wrapper
-  CaseOfTheDay.tsx    Large featured case card
-  CaseCard.tsx        Small case card
-  PracticeGuides.tsx  Section wrapper
-  GuideTile.tsx       Image tile for a practice guide
-  LegislationTemplates.tsx  Two side-by-side lists
-  ListCard.tsx        Reusable card used for Legislation and Templates
-  Footer.tsx          Footer with four link columns
+  Navbar.tsx          Announcement bar + full-width navbar with mega menus (client)
+  Logo.tsx            Diamond-and-ring mark and wordmark
+  AdinkraPattern.tsx  Signature repeating lattice texture (SVG)
+  Reveal.tsx          Fades content up when it scrolls into view (client)
+  CountUp.tsx         Animated number counter (client)
+  SectionHeading.tsx  Eyebrow + heading + description
+  Hero.tsx            Photo hero, search form, stats band
+  HowItWorks.tsx      Search / Read / Cite steps
+  ProductTour.tsx     Scroll-driven tour with a pinned app screen (client)
+  TourScreens.tsx     Mock screens: judgment, citator, statute timeline, AI
+  FeatureTiles.tsx    Guides, templates and audience tiles
+  Testimonial.tsx     Large pull quote
+  Insights.tsx        Lead article plus list
+  Faq.tsx             Animated accordion (client)
+  FinalCta.tsx        Closing call to action
+  Footer.tsx          Links, contact details, oversized wordmark
 data/                 Placeholder content (replace with real data or an API)
-  navigation.ts  banners.ts  search.ts  cases.ts
-  guides.ts      resources.ts  footer.ts
-public/images/guides/ Photos for the practice guide tiles
+  navigation.ts  search.ts  stats.ts  steps.ts  tour.ts
+  testimonial.ts  insights.ts  faq.ts  footer.ts
+public/images/guides/ Photos (hero, tiles, article cover)
 ```
 
 ## Design tokens
@@ -64,16 +71,17 @@ Defined in `app/globals.css` and used as Tailwind classes:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `navy` | #0B2A5B | Headings, footer, brand anchors |
-| `brand` / `brand-dark` | #2563EB / #1D4ED8 | Buttons, links, active states |
-| `canvas` | #F5F7FB | Page background |
+| `navy` / `navy-deep` | #0B2A5B / #071C3D | Headings, dark sections, footer |
+| `brand` / `brand-dark` | #2563EB / #1D4ED8 | Primary buttons, links, accents |
+| `brand-light` | #60A5FA | Blue accent on dark backgrounds |
+| `canvas` | #F5F7FB | Alternate section background |
 | `ink` | #0F172A | Body text |
 | `muted` | #64748B | Secondary text |
-| `gold` | #C9A227 | Small accent labels only |
 | `line` | #E2E8F0 | Borders and dividers |
 
-Card corners are 12px (`rounded-xl`). Shadows: `shadow-card` and
-`shadow-card-hover`.
+Fonts as utilities: `font-display` (Inter Tight), `font-sans` (Geist),
+`font-mono` (Geist Mono). All motion is switched off for visitors who prefer
+reduced motion.
 
 ## Changing content
 
@@ -88,11 +96,19 @@ Practice guide photos: add the file to `public/images/guides/` and set the
 ## Known placeholders and next steps
 
 - Only the homepage exists. Links to `/cases`, `/guides`, `/legislation`,
-  `/templates`, `/ai-assistant`, `/login`, `/signup`, `/account`, `/search`
+  `/templates`, `/ai-assistant`, `/pricing`, `/contact`, `/demo`, `/insights`, `/help`, `/citator`, `/students`, `/login`, `/signup`, `/search`
   and the footer pages lead to the 404 page.
 - The search form submits to `/search?type=...&q=...` (a plain GET form).
   The `/search` page still needs to be built.
-- All cases, legislation, templates and banner slides are sample content.
+- Sample content that must be replaced before launch: the stats in
+  `data/stats.ts`, the testimonial in `data/testimonial.ts` (needs a real,
+  approved quote), the articles in `data/insights.ts`, the contact details in
+  `data/footer.ts`, and the payment and student-plan answers in `data/faq.ts`.
+- The product tour screens (`TourScreens.tsx`) use illustrative text: the
+  citing cases and the Act 992 amendment shown are mock examples, not real
+  legal content.
+- The hero photo (`court.png`) is only 1200px wide. Replace it with a
+  high-resolution photo (2400px or wider) that you have the rights to use.
 - Footer social links point to each platform's home page. Replace them with
   Steward's real accounts and add logos.
 - The copyright text is stored in `data/footer.ts`.

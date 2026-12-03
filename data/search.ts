@@ -4,16 +4,16 @@ export type SearchFilter = {
 };
 
 export const searchFilters: SearchFilter[] = [
-  { value: "all", label: "All content" },
+  { value: "all", label: "Everything" },
   { value: "cases", label: "Cases" },
-  { value: "law-reports", label: "Law reports" },
-  { value: "guides", label: "Guides" },
   { value: "legislation", label: "Legislation" },
+  { value: "guides", label: "Guides" },
   { value: "templates", label: "Templates" },
 ];
 
 export const popularSearches: string[] = [
   "stay of execution",
-  "company registration",
-  "land title",
+  "adverse possession",
+  "wrongful dismissal",
+  "Act 992",
 ];

@@ -61,9 +61,16 @@ export const footerColumns: FooterColumn[] = [
 
 export const socialLinks: FooterLink[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com" },
-  { label: "X/Twitter", href: "https://x.com" },
+  { label: "X", href: "https://x.com" },
   { label: "YouTube", href: "https://www.youtube.com" },
 ];
 
 export const copyrightText = "© 2026 Steward Law Finder. Ghana.";
 export const jurisdictionLabel = "Republic of Ghana Jurisdiction";
+
+// PLACEHOLDER contact details: replace with Steward's real ones
+export const contactDetails = {
+  address: "Accra, Ghana",
+  email: "hello@steward.law",
+  phone: "+233 00 000 0000",
+};

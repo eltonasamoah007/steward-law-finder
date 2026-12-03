@@ -1,72 +1,67 @@
 import Link from "next/link";
-import { BookOpen, Building2, Gavel, Scale } from "lucide-react";
-import {
-  copyrightText,
-  footerColumns,
-  jurisdictionLabel,
-  socialLinks,
-  type FooterColumn,
-} from "@/data/footer";
-
-// Icon shown beside each column heading
-const columnIcons = {
-  product: Scale,
-  resources: BookOpen,
-  company: Building2,
-  legal: Gavel,
-} satisfies Record<FooterColumn["id"], typeof Scale>;
+import { ArrowUpRight } from "lucide-react";
+import { contactDetails, copyrightText, footerColumns, socialLinks } from "@/data/footer";
+import Logo from "@/components/Logo";
 
 export default function Footer() {
   return (
-    <footer className="mt-12 bg-navy text-white">
-      <div className="mx-auto max-w-[1440px] px-4 py-12 md:px-8">
-        {/* Link columns */}
-        <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-          {footerColumns.map((column) => {
-            const Icon = columnIcons[column.id];
-            return (
+    <footer className="bg-navy-deep text-white">
+      <div className="mx-auto max-w-7xl px-4 pt-20 md:px-8">
+        <div className="grid gap-14 lg:grid-cols-[1.2fr_2fr]">
+          <div>
+            <Logo tone="light" />
+            <p className="mt-5 max-w-xs text-white/60">
+              Ghanaian legal research for students, practitioners and institutions.
+            </p>
+            <ul className="mt-8 space-y-1.5 text-sm text-white/60">
+              <li>{contactDetails.address}</li>
+              <li>
+                <a href={`mailto:${contactDetails.email}`} className="hover:text-white">
+                  {contactDetails.email}
+                </a>
+              </li>
+              <li>{contactDetails.phone}</li>
+            </ul>
+          </div>
+
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
+            {footerColumns.map((column) => (
               <nav key={column.id} aria-label={column.title}>
-                <h2 className="flex items-center gap-2 font-serif text-lg font-semibold">
-                  <Icon size={18} strokeWidth={1.5} className="text-gold" />
-                  {column.title}
-                </h2>
+                <h2 className="text-sm font-semibold text-white">{column.title}</h2>
                 <ul className="mt-5 space-y-3">
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-white/70 hover:text-white"
-                      >
+                      <Link href={link.href} className="text-sm text-white/55 transition hover:text-white">
                         {link.label}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </nav>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
-            <p className="font-medium">{copyrightText}</p>
-            <span className="inline-flex items-center gap-2 rounded border border-white/15 bg-black/20 px-2 py-1 text-xs font-bold text-gold">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              {jurisdictionLabel}
-            </span>
-          </div>
+        {/* Oversized wordmark */}
+        <p
+          aria-hidden
+          className="mt-20 select-none bg-linear-to-b from-white/15 to-transparent bg-clip-text font-display text-[22vw] font-extrabold leading-[0.9] tracking-[-0.06em] pt-4 text-transparent lg:text-[260px]"
+        >
+          steward
+        </p>
 
-          <ul className="flex items-center gap-6">
+        <div className="flex flex-col gap-4 border-t border-white/10 py-8 text-sm text-white/50 md:flex-row md:items-center md:justify-between">
+          <p>{copyrightText}</p>
+          <ul className="flex gap-6">
             {socialLinks.map((link) => (
               <li key={link.label}>
                 <a
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/70 hover:text-white"
+                  className="inline-flex items-center gap-1 transition hover:text-white"
                 >
-                  {link.label}
+                  {link.label} <ArrowUpRight size={13} />
                 </a>
               </li>
             ))}

@@ -2,21 +2,97 @@
 
 /* Fonts: connected in layout.tsx */
 @theme inline {
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-source-serif);
+  --font-sans: var(--font-geist);
+  --font-display: var(--font-inter-tight); /* headlines */
+  --font-mono: var(--font-geist-mono); /* citations */
 }
 
-/* Design system colors and shadows from the approved design */
+/* Steward brand colors */
 @theme {
   --color-navy: #0b2a5b;
+  --color-navy-deep: #071c3d; /* darkest sections, footer */
   --color-brand: #2563eb;
   --color-brand-dark: #1d4ed8;
+  --color-brand-light: #60a5fa; /* blue accent on dark backgrounds */
   --color-canvas: #f5f7fb;
   --color-ink: #0f172a;
   --color-muted: #64748b;
-  --color-gold: #c9a227;
   --color-line: #e2e8f0;
+  --color-good: #16a34a; /* citator: good law */
+  --color-caution: #d97706; /* citator: distinguished */
 
-  --shadow-card: 0 1px 3px 0 rgba(11, 42, 91, 0.04), 0 1px 2px -1px rgba(11, 42, 91, 0.02);
-  --shadow-card-hover: 0 4px 6px -1px rgba(11, 42, 91, 0.06), 0 2px 4px -2px rgba(11, 42, 91, 0.04);
+  --shadow-card: 0 1px 3px 0 rgba(11, 42, 91, 0.06), 0 1px 2px -1px rgba(11, 42, 91, 0.04);
+  --shadow-card-hover: 0 24px 48px -20px rgba(11, 42, 91, 0.28), 0 4px 12px -4px rgba(11, 42, 91, 0.08);
+  --shadow-panel: 0 40px 80px -30px rgba(7, 28, 61, 0.45);
+
+  --animate-marquee: marquee 45s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Scroll reveal: see components/Reveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Used by arbitrary animate-[fadeUp_...] classes */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Hero photo settles in on load */
+@keyframes heroZoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
 }
